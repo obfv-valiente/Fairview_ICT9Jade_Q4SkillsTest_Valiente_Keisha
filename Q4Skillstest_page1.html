@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel= "icon" href="https://i.pinimg.com/736x/2c/8d/bb/2c8dbb2998cc825c0852fa5332ca3126.jpg" type="image/png">
+
+
+
+    <Style>
+        body{
+	background-image: url(https://i.pinimg.com/736x/46/65/60/466560994df50969b5ff864c14afdabf.jpg);
+	background-size: cover ;
+
+        }
+
+        .footer {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: #849dd8;
+    color: white;
+    text-align: center;
+                }
+
+    </Style>
+</head>
+<body>
+    
+    <br><br><br>
+    <div class="container-fluid" style="display:flex; justify-content: center;">
+  <div style=" display: flex; justify-content: center; align-items:flex-start; gap: 20px; padding: 20px; background-color: rgba(216, 197, 255, 0.614); border-radius:20px;box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+<div style="position: relative;">
+    <div class="bold display-5" id="my_res" style= "color:#ffffff; text-shadow: 2px 2px 5px rgba(0,0,0,0.5); text-align: center;">
+<h1> ログイン / Login>!</h1>
+</div>
+
+<div style="display: flex;  gap: 20px; padding: 20px; justify-content: center; text-align:center; padding:20px;">
+		<div id= "photo">
+		<img src= 
+   "https://i.pinimg.com/736x/81/fa/49/81fa49bf6a000763a4cd9cbd5555fc13.jpg" width="200px" id ="who" style="border-radius:200px;box-shadow: 2px 2px 5px rgba(0,0,0,0.5);">
+
+</div>
+</div>
+<div class="bold display-5" id="username2" style= "color: #c4d7ff;  text-shadow: 2px 2px 5px rgba(0,0,0,0.5);">
+<h2> ユーザー名 / username</h2>
+
+          <input type="text" class="form-control" id="username" placeholder="Input username/ユーザー名を入力してください">
+
+        </div>
+
+<div class="bold display-5" id="password2" style= "color:#c4d7ff; text-shadow: 2px 2px 5px rgba(0,0,0,0.5); ">
+<h2> パスワード / password</h2>
+
+          <input type="password" class="form-control" id="password" placeholder="Input password/パスワードを入力してください">
+
+        </div>
+
+	<input type = "checkbox" id = "checkbox" name = "gender">
+		<label for = "agree" style="color:#ffffff; text-shadow: 2px 2px 5px rgba(0,0,0,0.5);"> your session will stay active on this device.(stay logged in) ˖ ݁♬⋆.˚𝄞このデバイスではセッションがアクティブなままになります。（ログイン状態を維持）</label>
+		<br>
+
+  <button class="btn btn-success" type="button" onclick="Login()" style="color:#dfb7ff; font-size: 17px; background-color:#ffffff">Login/ログイン</button>
+
+  
+  <button class="btn btn-success" type="button" onclick="window.location.reload()" style="color:#ffffff; font-size: 17px; background-color:#b6c8ff">Cancel/キャンセル</button>
+
+</div>
+</div>
+
+  <div class="footer">
+            <p> "", who's engulfed by hues of red⋆‧°𓏲ּ𝄢Like a tinge of blood copper, hunger never fed. / 「」赤の色合いに包まれた⋆‧°𓏲ּ𝄢血銅色の色合いのように、飢えは決して満たされない。
+        </div>   
+
+    <script>
+
+        let attempt_counter = 0
+
+        function Login(){
+            let checkbox=document.getElementById("checkbox").checked;
+            let user=document.getElementById("username").value.trim();
+            let pass= document.getElementById("password").value.trim();
+
+            let correctuser="sua";
+            let correctpass="6174";
+
+            let isempty=(user==="" || pass==="");
+            let ifcorrect= (user=== correctuser && pass === correctpass);
+          
+do {
+        
+        if (username === "sua" && password === "6174") {
+            alert(Authorized Acess!);
+            attempt_counter = 0; // reset after success
+            document.getElementById("my_res").innerHTML = "Wellcome back";
+            window.location.href = "notebooks.html"; //go to second page
+            break; // stop loop
+        } else {
+            attempt_counter++;
+            document.getElementById("my_res").innerHTML =
+                "Incorrect username and/or password. Attempt " + attempt_counter + " of 3 ";
+        }
+
+    } while (false); 
+
+    if (attempt_counter >= 3) {
+        alert(No pass!><);
+        document.getElementById(".btn-sucess").disabled = true; // lock button
+    }
+}
+            }
+        }
+    </script>
+</body>
+</html>
